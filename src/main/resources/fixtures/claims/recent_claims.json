@@ -1,0 +1,30 @@
+[
+  {
+    "mbr_id": "SYN-M-311399",
+    "code": "99213",
+    "service_date": "2026-12-01",
+    "received_date": "2026-12-03",
+    "note": "Office visit"
+  },
+  {
+    "mbr_id": "SYN-M-311399",
+    "code": "80053",
+    "service_date": "2026-12-02",
+    "received_date": "2026-12-04",
+    "note": "Laboratory panel"
+  },
+  {
+    "mbr_id": "SYN-M-311400",
+    "code": "93000",
+    "service_date": "2026-12-01",
+    "received_date": "2026-12-03",
+    "note": "ECG"
+  },
+  {
+    "mbr_id": "SYN-M-311401",
+    "code": "99214",
+    "service_date": "2026-12-05",
+    "received_date": "2026-12-06",
+    "note": "Follow-up visit"
+  }
+]

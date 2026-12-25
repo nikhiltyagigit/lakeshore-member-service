@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lakeshore Admin</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: #f5f6f8;
+            color: #222;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .tenant {
+            margin-bottom: 25px;
+        }
+
+        input {
+            padding: 10px;
+            width: 250px;
+        }
+
+        button {
+            padding: 10px 18px;
+            cursor: pointer;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .label {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .value {
+            font-size: 30px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .error {
+            color: red;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Lakeshore Admin Dashboard</h1>
+
+    <div class="tenant">
+        <input
+                id="tenantId"
+                value="lakeshore"
+                placeholder="Tenant ID"
+        />
+
+        <button onclick="loadStats()">
+            Refresh
+        </button>
+    </div>
+
+    <div id="error" class="error"></div>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="label">Total Members</div>
+            <div id="totalMembers" class="value">-</div>
+        </div>
+
+        <div class="card">
+            <div class="label">Total Claims</div>
+            <div id="totalClaims" class="value">-</div>
+        </div>
+
+        <div class="card">
+            <div class="label">Total Outcomes</div>
+            <div id="totalOutcomes" class="value">-</div>
+        </div>
+
+        <div class="card">
+            <div class="label">Eligible Call List</div>
+            <div id="eligibleCallList" class="value">-</div>
+        </div>
+
+        <div class="card">
+            <div class="label">Opted Out</div>
+            <div id="optedOut" class="value">-</div>
+        </div>
+
+        <div class="card">
+            <div class="label">Deceased</div>
+            <div id="deceased" class="value">-</div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    async function loadStats() {
+
+        const tenantId =
+            document.getElementById("tenantId").value;
+
+        const error =
+            document.getElementById("error");
+
+        error.innerText = "";
+
+        try {
+
+            const response =
+                await fetch("/api/v1/admin/stats", {
+                    headers: {
+                        "X-Tenant-Id": tenantId
+                    }
+                });
+
+            if (!response.ok) {
+                throw new Error("Failed to load statistics");
+            }
+
+            const data = await response.json();
+
+            document.getElementById("totalMembers").innerText =
+                data.totalMembers;
+
+            document.getElementById("totalClaims").innerText =
+                data.totalClaims;
+
+            document.getElementById("totalOutcomes").innerText =
+                data.totalOutcomes;
+
+            document.getElementById("eligibleCallList").innerText =
+                data.eligibleCallList;
+
+            document.getElementById("optedOut").innerText =
+                data.optedOut;
+
+            document.getElementById("deceased").innerText =
+                data.deceased;
+
+        } catch (e) {
+
+            error.innerText = e.message;
+        }
+    }
+
+    loadStats();
+
+</script>
+
+</body>
+</html>
